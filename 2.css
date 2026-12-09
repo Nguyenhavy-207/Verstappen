@@ -1,0 +1,67 @@
+/* =========================================================
+   user.css - Giao diện trang chủ (Feed) cho người dùng
+   Dùng kèm base.css (nạp base.css trước, user.css sau)
+   ========================================================= */
+
+/* 1. Chia trang làm 2 cột: sidebar 240px | feed phần còn lại */
+.page {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+}
+
+/* 2. Sidebar chủ đề */
+.topic-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  color: var(--color-text);
+}
+.topic-list a:hover,
+.topic-list a.active {
+  background: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+/* 3. Hàng tìm kiếm + nút Đăng bài */
+.toolbar {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.toolbar input {
+  flex: 1;           /* ô tìm kiếm chiếm hết chỗ trống */
+}
+
+/* 4. Thẻ bài viết: ảnh bên trái, nội dung bên phải */
+.post-card {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+.post-card img {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;  /* ảnh vừa khung, không bị méo */
+  border-radius: var(--radius);
+  flex-shrink: 0;     /* không cho ảnh bị co lại */
+}
+.post-body { flex: 1; }
+.post-title { margin: var(--space-2) 0 4px; font-size: var(--fs-lg); }
+.post-title a { color: var(--color-text); }
+.post-title a:hover { color: var(--color-primary); }
+.post-meta { color: var(--color-text-muted); font-size: var(--fs-sm); margin-bottom: var(--space-2); }
+
+/* 5. Hàng nút like / dislike / bình luận */
+.post-actions { display: flex; gap: var(--space-2); }
+
+/* 6. Màn hình nhỏ (điện thoại): xếp 1 cột */
+@media (max-width: 720px) {
+  .page { grid-template-columns: 1fr; }
+  .post-card { flex-direction: column; }
+  .post-card img { width: 100%; height: 160px; }
+}
