@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyHub - Cộng đồng học tập</title>
+  <link rel="stylesheet" href="day1.css">
+  <link rel="stylesheet" href="day2.css">
+</head>
+<body>
+
+  <!-- ===== HEADER (giữ nguyên Ngày 1) ===== -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">StudyHub</a>
+
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html" class="active">Trang chủ</a></li>
+          <li><a href="#">Bài thảo luận</a></li>
+          <li><a href="#">Tài liệu</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <a href="#" class="btn btn-vien">Đăng nhập</a>
+        <a href="#" class="btn btn-chinh">Đăng ký</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="trang">
+
+        <!-- ===== CỘT TRÁI: SIDEBAR CHỦ ĐỀ ===== -->
+        <aside class="thanh-ben">
+          <h3>Chủ đề</h3>
+          <ul class="chu-de">
+            <li><a href="#" class="active">Tất cả <span>5</span></a></li>
+            <li><a href="#">Lập trình web <span>1</span></a></li>
+            <li><a href="#">Cơ sở dữ liệu <span>1</span></a></li>
+            <li><a href="#">Cấu trúc dữ liệu <span>1</span></a></li>
+            <li><a href="#">Toán rời rạc <span>1</span></a></li>
+            <li><a href="#">Mạng máy tính <span>1</span></a></li>
+          </ul>
+        </aside>
+
+        <!-- ===== CỘT PHẢI: TÌM KIẾM + DANH SÁCH BÀI ===== -->
+        <section>
+
+          <div class="tim-kiem">
+            <input class="form-control" type="text" placeholder="Tìm bài viết...">
+            <a href="#" class="btn btn-chinh">+ Đăng bài</a>
+          </div>
+
+          <!-- Thẻ bài 1 -->
+          <article class="card bai">
+            <img src="post-web.svg" alt="Ảnh bài viết">
+            <div class="bai-noidung">
+              <span class="tag">Lập trình web</span>
+              <h3><a href="#">Cách căn giữa div bằng Flexbox?</a></h3>
+              <p class="bai-tacgia">Nguyễn Văn An · 12 ngày trước</p>
+              <p>Mình mới học CSS, muốn căn giữa một div theo cả chiều ngang và dọc.</p>
+              <div class="bai-nut">
+                <button class="nut-nho">👍 2</button>
+                <button class="nut-nho">👎 0</button>
+                <a href="#" class="nut-nho">💬 2 bình luận</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Thẻ bài 2 -->
+          <article class="card bai">
+            <img src="post-db.svg" alt="Ảnh bài viết">
+            <div class="bai-noidung">
+              <span class="tag">Cơ sở dữ liệu</span>
+              <h3><a href="#">Khác nhau giữa INNER JOIN và LEFT JOIN</a></h3>
+              <p class="bai-tacgia">Trần Thị Bình · 10 ngày trước</p>
+              <p>Mình hay nhầm hai loại JOIN này. Có ví dụ dễ hiểu nào không ạ?</p>
+              <div class="bai-nut">
+                <button class="nut-nho">👍 1</button>
+                <button class="nut-nho">👎 0</button>
+                <a href="#" class="nut-nho">💬 1 bình luận</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Thẻ bài 3 -->
+          <article class="card bai">
+            <img src="post-math.svg" alt="Ảnh bài viết">
+            <div class="bai-noidung">
+              <span class="tag">Toán rời rạc</span>
+              <h3><a href="#">Điều kiện để đồ thị có chu trình Euler</a></h3>
+              <p class="bai-tacgia">Lê Thị Chi · 8 ngày trước</p>
+              <p>Đồ thị liên thông và mọi đỉnh bậc chẵn. Ai giải thích giúp mình vì sao?</p>
+              <div class="bai-nut">
+                <button class="nut-nho">👍 0</button>
+                <button class="nut-nho">👎 0</button>
+                <a href="#" class="nut-nho">💬 1 bình luận</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Thẻ bài 4 -->
+          <article class="card bai">
+            <img src="post-algo.svg" alt="Ảnh bài viết">
+            <div class="bai-noidung">
+              <span class="tag">Cấu trúc dữ liệu</span>
+              <h3><a href="#">So sánh Bubble Sort và Quick Sort</a></h3>
+              <p class="bai-tacgia">Nguyễn Văn An · 6 ngày trước</p>
+              <p>Độ phức tạp trung bình của hai thuật toán khác nhau thế nào?</p>
+              <div class="bai-nut">
+                <button class="nut-nho">👍 3</button>
+                <button class="nut-nho">👎 0</button>
+                <a href="#" class="nut-nho">💬 1 bình luận</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Thẻ bài 5 -->
+          <article class="card bai">
+            <img src="post-net.svg" alt="Ảnh bài viết">
+            <div class="bai-noidung">
+              <span class="tag">Mạng máy tính</span>
+              <h3><a href="#">Mô hình OSI có mấy tầng?</a></h3>
+              <p class="bai-tacgia">Phạm Minh Đức · 4 ngày trước</p>
+              <p>Mình cần nhớ tên 7 tầng của mô hình OSI cho kỳ thi, có mẹo nào không?</p>
+              <div class="bai-nut">
+                <button class="nut-nho">👍 1</button>
+                <button class="nut-nho">👎 0</button>
+                <a href="#" class="nut-nho">💬 1 bình luận</a>
+              </div>
+            </div>
+          </article>
+
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER (giữ nguyên Ngày 1) ===== -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 StudyHub – Sản phẩm cuối kỳ môn Lập trình mạng
+    </div>
+  </footer>
+
+</body>
+</html>
