@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Cộng đồng học tập - User</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box menu">
+    <a href="index.html">Trang User (Thành viên A)</a>
+    <a href="admin.html">Trang Admin (Thành viên B)</a>
+  </div>
+
+  <!-- Form đăng bài có đầy đủ fieldset, select, radio, textarea, checkbox -->
+  <div class="box">
+    <h2>Đăng bài chia sẻ / Hỏi đáp học tập</h2>
+    <form onsubmit="addPost(event)">
+      <fieldset>
+        <legend>Thông tin bài viết</legend>
+        <div class="row">
+          <label>Tên người đăng:</label>
+          <input type="text" id="authorInput" placeholder="Ví dụ: Minh Anh">
+        </div>
+        <div class="row">
+          <label>Tiêu đề:</label>
+          <input type="text" id="titleInput" required placeholder="Nhập tiêu đề bài học...">
+        </div>
+        <div class="row">
+          <label>Môn học (select):</label>
+          <select id="subjectInput">
+            <option value="Lập trình Web">Lập trình Web</option>
+            <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+            <option value="Ngoại ngữ">Ngoại ngữ</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Trình độ (radio):</label><br>
+          <label><input type="radio" name="level" value="Cơ bản" checked> Cơ bản</label>
+          <label><input type="radio" name="level" value="Trung bình"> Trung bình</label>
+          <label><input type="radio" name="level" value="Nâng cao"> Nâng cao</label>
+        </div>
+      </fieldset>
+
+      <div class="row">
+        <label>Nội dung chi tiết (textarea):</label>
+        <textarea id="contentInput" rows="3" required placeholder="Viết nội dung thảo luận..."></textarea>
+      </div>
+
+      <div class="row">
+        <label><input type="checkbox" required> Tôi cam kết nội dung học tập lành mạnh</label>
+      </div>
+
+      <button type="submit">Gửi bài viết</button>
+    </form>
+  </div>
+
+  <!-- Hình ảnh minh họa & details/summary -->
+  <div class="box">
+    <img src="https://via.placeholder.com/860x140?text=Cong+Dong+Hoc+Tap+Truc+Tuyen" alt="Banner học tập" style="width:100%;border-radius:6px;">
+    <details style="margin-top:10px;">
+      <summary><b>Hướng dẫn nhanh cho người học (details/summary)</b></summary>
+      <p>1. Điền form để tạo bài mới. 2. Chuyển sang trang Admin để duyệt bài. 3. Quay lại đây để thấy bài hiển thị trên bảng tin.</p>
+    </details>
+  </div>
+
+  <!-- Bộ lọc tìm kiếm -->
+  <div class="box">
+    <h2>Bảng tin bài viết đã duyệt</h2>
+    <input type="text" id="searchInput" placeholder="Tìm theo tiêu đề hoặc nội dung..." oninput="renderUserPage()">
+    <div class="row" style="margin-top:8px;">
+      <select id="filterSubject" onchange="renderUserPage()">
+        <option value="ALL">Tất cả môn học</option>
+        <option value="Lập trình Web">Lập trình Web</option>
+        <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+        <option value="Ngoại ngữ">Ngoại ngữ</option>
+      </select>
+    </div>
+    <div id="postList"></div>
+  </div>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+  <script>
+    renderUserPage();
+  </script>
+</body>
+</html>

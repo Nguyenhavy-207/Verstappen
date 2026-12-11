@@ -1,0 +1,90 @@
+/* Đặt lại lề mặc định cho trang gọn gàng */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  margin: 0;
+  padding: 20px;
+  color: #222;
+}
+
+/* Khung chứa nội dung chính */
+.box {
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Thanh menu chuyển trang giữa User và Admin */
+.menu a {
+  margin-right: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #1d4ed8;
+}
+
+/* Khoảng cách giữa các ô nhập liệu */
+.row {
+  margin-bottom: 12px;
+}
+
+/* Ô nhập liệu và nút bấm dễ nhìn */
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+}
+
+button.danger {
+  background: #dc2626;
+}
+
+button.ok {
+  background: #16a34a;
+}
+
+/* Bảng dữ liệu */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #eef2ff;
+}
+
+/* Thông báo nổi góc phải (Toast - Ngày 24) */
+#toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #111827;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  display: none;
+}
