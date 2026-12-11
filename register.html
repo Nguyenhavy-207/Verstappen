@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="box menu">
+      <a href="tvB.html">Trang Admin</a>
+      <a href="login.html">Đăng nhập</a>
+    </div>
+
+    <div class="box">
+      <h2>Đăng ký tài khoản mới</h2>
+      <div class="row">
+        <label>Tên đăng nhập:</label>
+        <input type="text" id="regUser" placeholder="Nhập tên đăng nhập" />
+      </div>
+      <div class="row">
+        <label>Mật khẩu:</label>
+        <input type="password" id="regPass" placeholder="Nhập mật khẩu" />
+      </div>
+      <button onclick="doRegister()">Đăng ký</button>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+      function doRegister() {
+        const u = document.getElementById("regUser").value;
+        const p = document.getElementById("regPass").value;
+        if (registerUser(u, p)) {
+          document.getElementById("regUser").value = "";
+          document.getElementById("regPass").value = "";
+        }
+      }
+    </script>
+  </body>
+</html>

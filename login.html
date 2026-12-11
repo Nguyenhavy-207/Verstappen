@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="box menu">
+      <a href="tvB.html">Trang Admin</a>
+      <a href="register.html">Đăng ký</a>
+      <span id="userInfo" style="margin-left: 12px"></span>
+      <button onclick="doLogout()" style="float: right">Đăng xuất</button>
+    </div>
+
+    <div class="box">
+      <h2>Đăng nhập</h2>
+      <div class="row">
+        <label>Tên đăng nhập:</label>
+        <input type="text" id="loginUser" placeholder="admin hoặc user1" />
+      </div>
+      <div class="row">
+        <label>Mật khẩu:</label>
+        <input type="password" id="loginPass" placeholder="123" />
+      </div>
+      <button onclick="doLogin()">Đăng nhập</button>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+      function updateStatus() {
+        const u = getCurrentUser();
+        const el = document.getElementById("userInfo");
+        if (u) {
+          el.textContent =
+            "Đang đăng nhập: " + u.username + " (" + u.role + ")";
+        } else {
+          el.textContent = "Chưa đăng nhập";
+        }
+      }
+
+      function doLogin() {
+        const u = document.getElementById("loginUser").value;
+        const p = document.getElementById("loginPass").value;
+        if (loginUser(u, p)) {
+          updateStatus();
+        }
+      }
+
+      function doLogout() {
+        logoutUser();
+        updateStatus();
+      }
+
+      updateStatus();
+    </script>
+  </body>
+</html>

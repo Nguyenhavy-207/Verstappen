@@ -1,66 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <title>Quản trị hệ thống - Admin</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="box menu">
-    <a href="index.html">Trang User (Thành viên A)</a>
-    <a href="admin.html">Trang Admin (Thành viên B)</a>
-    <button class="danger" onclick="resetDemoData()" style="float:right;">Reset dữ liệu demo</button>
-  </div>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Quản trị hệ thống - Admin</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="box menu">
+      <a href="tvA.html">Trang User (Thành viên A)</a>
+      <a href="tvB.html">Trang Admin (Thành viên B)</a>
+      <a href="login.html">Đăng nhập</a>
+      <button
+        onclick="logoutAdminPage()"
+        style="float: right; margin-left: 8px"
+      >
+        Đăng xuất
+      </button>
+      <button class="danger" onclick="resetDemoData()" style="float: right">
+        Reset dữ liệu demo
+      </button>
+    </div>
 
-  <!-- Thống kê & thanh tiến độ progress -->
-  <div class="box">
-    <h2>Tổng quan kiểm duyệt</h2>
-    <p>
-      Tổng bài: <b id="statTotal">0</b> |
-      Đã duyệt: <b id="statApproved">0</b> |
-      Chờ duyệt: <b id="statPending">0</b>
-    </p>
-    <label>Tỷ lệ bài viết đã duyệt (progress): <b id="approvePercentText">0%</b></label><br>
-    <progress id="approveProgress" value="0" max="100" style="width:100%;height:18px;"></progress>
-  </div>
+    <!-- Thống kê & thanh tiến độ progress -->
+    <div class="box">
+      <h2>Tổng quan kiểm duyệt</h2>
+      <p>
+        Tổng bài: <b id="statTotal">0</b> | Đã duyệt:
+        <b id="statApproved">0</b> | Chờ duyệt: <b id="statPending">0</b>
+      </p>
+      <label
+        >Tỷ lệ bài viết đã duyệt (progress):
+        <b id="approvePercentText">0%</b></label
+      ><br />
+      <progress
+        id="approveProgress"
+        value="0"
+        max="100"
+        style="width: 100%; height: 18px"
+      ></progress>
+    </div>
 
-  <!-- Bảng duyệt bài viết -->
-  <div class="box">
-    <h2>Danh sách bài viết cần kiểm duyệt</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Tiêu đề</th>
-          <th>Người đăng</th>
-          <th>Môn học</th>
-          <th>Trạng thái</th>
-          <th>Thao tác</th>
-        </tr>
-      </thead>
-      <tbody id="adminPostTable"></tbody>
-    </table>
-  </div>
+    <!-- Bảng duyệt bài viết -->
+    <div class="box">
+      <h2>Danh sách bài viết cần kiểm duyệt</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Tiêu đề</th>
+            <th>Người đăng</th>
+            <th>Môn học</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="adminPostTable"></tbody>
+      </table>
+    </div>
 
-  <!-- Bảng xử lý báo cáo vi phạm -->
-  <div class="box">
-    <h2>Báo cáo vi phạm từ người dùng</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Bài viết bị báo cáo</th>
-          <th>Lý do</th>
-          <th>Trạng thái</th>
-          <th>Thao tác</th>
-        </tr>
-      </thead>
-      <tbody id="adminReportTable"></tbody>
-    </table>
-  </div>
+    <!-- Bảng xử lý báo cáo vi phạm -->
+    <div class="box">
+      <h2>Báo cáo vi phạm từ người dùng</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Bài viết bị báo cáo</th>
+            <th>Lý do</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="adminReportTable"></tbody>
+      </table>
+    </div>
 
-  <div id="toast"></div>
-  <script src="app.js"></script>
-  <script>
-    renderAdminPage();
-  </script>
-</body>
+    <div id="toast"></div>
+    <script src="app.js"></script>
+    <script>
+      renderAdminPage();
+      function logoutAdminPage() {
+        if (typeof dangXuat === "function") {
+          dangXuat();
+        }
+      }
+    </script>
+  </body>
 </html>
